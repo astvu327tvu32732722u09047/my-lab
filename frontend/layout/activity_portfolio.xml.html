@@ -1,0 +1,498 @@
+<html>
+<head>
+<title>activity_portfolio.xml</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #d5b778;}
+.s1 { color: #bcbec4;}
+.s2 { color: #6aab73;}
+.s3 { color: #bcbec4;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+activity_portfolio.xml</font>
+</center></td></tr></table>
+<pre><span class="s0">&lt;?</span><span class="s1">xml version</span><span class="s2">=&quot;1.0&quot; </span><span class="s1">encoding</span><span class="s2">=&quot;utf-8&quot;</span><span class="s0">?&gt;</span>
+<span class="s0">&lt;RelativeLayout </span><span class="s1">xmlns:android</span><span class="s2">=&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="s1">xmlns:app</span><span class="s2">=&quot;http://schemas.android.com/apk/res-auto&quot;</span>
+    <span class="s1">xmlns:tools</span><span class="s2">=&quot;http://schemas.android.com/tools&quot;</span>
+    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">android:background</span><span class="s2">=&quot;#F3F6F9&quot;</span>
+    <span class="s1">tools:context</span><span class="s2">=&quot;.PortfolioActivity&quot;</span><span class="s0">&gt;</span>
+
+    <span class="s4">&lt;!-- Navigation Tabs (Only Asset Allocation and Top Holdings) --&gt;</span>
+    <span class="s0">&lt;com.google.android.material.tabs.TabLayout</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/tab_layout&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+        <span class="s1">android:layout_alignParentTop</span><span class="s2">=&quot;true&quot;</span>
+        <span class="s1">android:background</span><span class="s2">=&quot;#FFFFFF&quot;</span>
+        <span class="s1">app:elevation</span><span class="s2">=&quot;2dp&quot;</span>
+        <span class="s1">app:tabGravity</span><span class="s2">=&quot;fill&quot;</span>
+        <span class="s1">app:tabIndicatorColor</span><span class="s2">=&quot;#0B4A8F&quot;</span>
+        <span class="s1">app:tabMode</span><span class="s2">=&quot;fixed&quot;</span>
+        <span class="s1">app:tabSelectedTextColor</span><span class="s2">=&quot;#0B4A8F&quot;</span>
+        <span class="s1">app:tabTextColor</span><span class="s2">=&quot;#6B7280&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;com.google.android.material.tabs.TabItem</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:text</span><span class="s2">=&quot;Asset Allocation&quot; </span><span class="s0">/&gt;</span>
+
+        <span class="s0">&lt;com.google.android.material.tabs.TabItem</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:text</span><span class="s2">=&quot;Top Holdings&quot; </span><span class="s0">/&gt;</span>
+    <span class="s0">&lt;/com.google.android.material.tabs.TabLayout&gt;</span>
+
+    <span class="s4">&lt;!-- Scrollable Main Body Content --&gt;</span>
+    <span class="s0">&lt;androidx.core.widget.NestedScrollView</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_above</span><span class="s2">=&quot;@+id/bottom_navigation&quot;</span>
+        <span class="s1">android:layout_below</span><span class="s2">=&quot;@id/tab_layout&quot;</span>
+        <span class="s1">android:fillViewport</span><span class="s2">=&quot;true&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s4">&lt;!-- TAB 0: ASSET ALLOCATION CONTENT (Matching activity_system_reports.xml) --&gt;</span>
+            <span class="s0">&lt;LinearLayout</span>
+                <span class="s1">android:id</span><span class="s2">=&quot;@+id/asset_allocation_content&quot;</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+                <span class="s1">android:visibility</span><span class="s2">=&quot;visible&quot;</span><span class="s0">&gt;</span>
+
+                <span class="s4">&lt;!-- Page Title Header --&gt;</span>
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;4dp&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;Allocation History Log&quot;</span>
+                    <span class="s1">android:textColor</span><span class="s2">=&quot;#111827&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;24sp&quot;</span>
+                    <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;4dp&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;Audit trail of all system room bookings, A* optimization values, and status transitions&quot;</span>
+                    <span class="s1">android:textColor</span><span class="s2">=&quot;#4B5563&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;13sp&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s4">&lt;!-- Section Title (No Manual Setting Button here; Admin only in System Reports) --&gt;</span>
+                <span class="s0">&lt;LinearLayout</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;20dp&quot;</span>
+                    <span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot;</span>
+                    <span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span><span class="s0">&gt;</span>
+
+                    <span class="s0">&lt;ImageView</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;26dp&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;26dp&quot;</span>
+                        <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_history_log&quot; </span><span class="s0">/&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;8dp&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;System Reservations Log&quot;</span>
+                        <span class="s1">android:textColor</span><span class="s2">=&quot;#111827&quot;</span>
+                        <span class="s1">android:textSize</span><span class="s2">=&quot;18sp&quot;</span>
+                        <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                <span class="s0">&lt;/LinearLayout&gt;</span>
+
+                <span class="s4">&lt;!-- Filter Chips Area --&gt;</span>
+                <span class="s0">&lt;com.google.android.material.card.MaterialCardView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;12dp&quot;</span>
+                    <span class="s1">app:cardBackgroundColor</span><span class="s2">=&quot;#FFFFFF&quot;</span>
+                    <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardElevation</span><span class="s2">=&quot;1dp&quot;</span>
+                    <span class="s1">app:strokeColor</span><span class="s2">=&quot;#E5E7EB&quot;</span>
+                    <span class="s1">app:strokeWidth</span><span class="s2">=&quot;1dp&quot;</span><span class="s0">&gt;</span>
+
+                    <span class="s0">&lt;LinearLayout</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+                        <span class="s1">android:padding</span><span class="s2">=&quot;12dp&quot;</span><span class="s0">&gt;</span>
+
+                        <span class="s4">&lt;!-- Row 1 --&gt;</span>
+                        <span class="s0">&lt;LinearLayout</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span><span class="s0">&gt;</span>
+
+                            <span class="s0">&lt;TextView</span>
+                                <span class="s1">android:id</span><span class="s2">=&quot;@+id/filter_active&quot;</span>
+                                <span class="s1">android:layout_width</span><span class="s2">=&quot;0dp&quot;</span>
+                                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                                <span class="s1">android:layout_marginEnd</span><span class="s2">=&quot;6dp&quot;</span>
+                                <span class="s1">android:layout_weight</span><span class="s2">=&quot;1&quot;</span>
+                                <span class="s1">android:background</span><span class="s2">=&quot;@drawable/bg_filter_active&quot;</span>
+                                <span class="s1">android:clickable</span><span class="s2">=&quot;true&quot;</span>
+                                <span class="s1">android:drawableStart</span><span class="s2">=&quot;@drawable/ic_green_dot&quot;</span>
+                                <span class="s1">android:drawablePadding</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:focusable</span><span class="s2">=&quot;true&quot;</span>
+                                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+                                <span class="s1">android:paddingStart</span><span class="s2">=&quot;12dp&quot;</span>
+                                <span class="s1">android:paddingTop</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:paddingEnd</span><span class="s2">=&quot;12dp&quot;</span>
+                                <span class="s1">android:paddingBottom</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:text</span><span class="s2">=&quot;Active Now (1)&quot;</span>
+                                <span class="s1">android:textColor</span><span class="s2">=&quot;#1B5E20&quot;</span>
+                                <span class="s1">android:textSize</span><span class="s2">=&quot;13sp&quot;</span>
+                                <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+                            <span class="s0">&lt;TextView</span>
+                                <span class="s1">android:id</span><span class="s2">=&quot;@+id/filter_upcoming&quot;</span>
+                                <span class="s1">android:layout_width</span><span class="s2">=&quot;0dp&quot;</span>
+                                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                                <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;6dp&quot;</span>
+                                <span class="s1">android:layout_weight</span><span class="s2">=&quot;1&quot;</span>
+                                <span class="s1">android:background</span><span class="s2">=&quot;@drawable/bg_filter_upcoming&quot;</span>
+                                <span class="s1">android:clickable</span><span class="s2">=&quot;true&quot;</span>
+                                <span class="s1">android:drawableStart</span><span class="s2">=&quot;@drawable/ic_date_range&quot;</span>
+                                <span class="s1">android:drawablePadding</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:focusable</span><span class="s2">=&quot;true&quot;</span>
+                                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+                                <span class="s1">android:paddingStart</span><span class="s2">=&quot;12dp&quot;</span>
+                                <span class="s1">android:paddingTop</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:paddingEnd</span><span class="s2">=&quot;12dp&quot;</span>
+                                <span class="s1">android:paddingBottom</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:text</span><span class="s2">=&quot;Upcoming (1)&quot;</span>
+                                <span class="s1">android:textColor</span><span class="s2">=&quot;#0D47A1&quot;</span>
+                                <span class="s1">android:textSize</span><span class="s2">=&quot;13sp&quot;</span>
+                                <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                                <span class="s1">app:drawableTint</span><span class="s2">=&quot;#1565C0&quot; </span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+                        <span class="s4">&lt;!-- Row 2 --&gt;</span>
+                        <span class="s0">&lt;LinearLayout</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;8dp&quot;</span>
+                            <span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span><span class="s0">&gt;</span>
+
+                            <span class="s0">&lt;TextView</span>
+                                <span class="s1">android:id</span><span class="s2">=&quot;@+id/filter_completed&quot;</span>
+                                <span class="s1">android:layout_width</span><span class="s2">=&quot;0dp&quot;</span>
+                                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                                <span class="s1">android:layout_marginEnd</span><span class="s2">=&quot;6dp&quot;</span>
+                                <span class="s1">android:layout_weight</span><span class="s2">=&quot;1&quot;</span>
+                                <span class="s1">android:background</span><span class="s2">=&quot;@drawable/bg_filter_completed&quot;</span>
+                                <span class="s1">android:clickable</span><span class="s2">=&quot;true&quot;</span>
+                                <span class="s1">android:drawableStart</span><span class="s2">=&quot;@drawable/ic_check_small&quot;</span>
+                                <span class="s1">android:drawablePadding</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:focusable</span><span class="s2">=&quot;true&quot;</span>
+                                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+                                <span class="s1">android:paddingStart</span><span class="s2">=&quot;12dp&quot;</span>
+                                <span class="s1">android:paddingTop</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:paddingEnd</span><span class="s2">=&quot;12dp&quot;</span>
+                                <span class="s1">android:paddingBottom</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:text</span><span class="s2">=&quot;Completed (4)&quot;</span>
+                                <span class="s1">android:textColor</span><span class="s2">=&quot;#37474F&quot;</span>
+                                <span class="s1">android:textSize</span><span class="s2">=&quot;13sp&quot;</span>
+                                <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                                <span class="s1">app:drawableTint</span><span class="s2">=&quot;#37474F&quot; </span><span class="s0">/&gt;</span>
+
+                            <span class="s0">&lt;TextView</span>
+                                <span class="s1">android:id</span><span class="s2">=&quot;@+id/filter_reallocated&quot;</span>
+                                <span class="s1">android:layout_width</span><span class="s2">=&quot;0dp&quot;</span>
+                                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                                <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;6dp&quot;</span>
+                                <span class="s1">android:layout_weight</span><span class="s2">=&quot;1&quot;</span>
+                                <span class="s1">android:background</span><span class="s2">=&quot;@drawable/bg_filter_reallocated&quot;</span>
+                                <span class="s1">android:clickable</span><span class="s2">=&quot;true&quot;</span>
+                                <span class="s1">android:drawableStart</span><span class="s2">=&quot;@drawable/ic_rebalance&quot;</span>
+                                <span class="s1">android:drawablePadding</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:focusable</span><span class="s2">=&quot;true&quot;</span>
+                                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+                                <span class="s1">android:paddingStart</span><span class="s2">=&quot;12dp&quot;</span>
+                                <span class="s1">android:paddingTop</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:paddingEnd</span><span class="s2">=&quot;12dp&quot;</span>
+                                <span class="s1">android:paddingBottom</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:text</span><span class="s2">=&quot;Reallocated (0)&quot;</span>
+                                <span class="s1">android:textColor</span><span class="s2">=&quot;#BF360C&quot;</span>
+                                <span class="s1">android:textSize</span><span class="s2">=&quot;13sp&quot;</span>
+                                <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                                <span class="s1">app:drawableTint</span><span class="s2">=&quot;#E65100&quot; </span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+                        <span class="s4">&lt;!-- Row 3 --&gt;</span>
+                        <span class="s0">&lt;LinearLayout</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;8dp&quot;</span>
+                            <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+                            <span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span><span class="s0">&gt;</span>
+
+                            <span class="s0">&lt;TextView</span>
+                                <span class="s1">android:id</span><span class="s2">=&quot;@+id/filter_cancelled&quot;</span>
+                                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                                <span class="s1">android:background</span><span class="s2">=&quot;@drawable/bg_filter_cancelled&quot;</span>
+                                <span class="s1">android:clickable</span><span class="s2">=&quot;true&quot;</span>
+                                <span class="s1">android:drawableStart</span><span class="s2">=&quot;@drawable/ic_close_x&quot;</span>
+                                <span class="s1">android:drawablePadding</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:focusable</span><span class="s2">=&quot;true&quot;</span>
+                                <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+                                <span class="s1">android:paddingStart</span><span class="s2">=&quot;24dp&quot;</span>
+                                <span class="s1">android:paddingTop</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:paddingEnd</span><span class="s2">=&quot;24dp&quot;</span>
+                                <span class="s1">android:paddingBottom</span><span class="s2">=&quot;8dp&quot;</span>
+                                <span class="s1">android:text</span><span class="s2">=&quot;Cancelled (0)&quot;</span>
+                                <span class="s1">android:textColor</span><span class="s2">=&quot;#B71C1C&quot;</span>
+                                <span class="s1">android:textSize</span><span class="s2">=&quot;13sp&quot;</span>
+                                <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                                <span class="s1">app:drawableTint</span><span class="s2">=&quot;#C62828&quot; </span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/com.google.android.material.card.MaterialCardView&gt;</span>
+
+                <span class="s4">&lt;!-- Dynamic RecyclerView for Reservations --&gt;</span>
+                <span class="s0">&lt;androidx.recyclerview.widget.RecyclerView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/reservations_recycler_view&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;12dp&quot;</span>
+                    <span class="s1">android:nestedScrollingEnabled</span><span class="s2">=&quot;false&quot;</span>
+                    <span class="s1">tools:listitem</span><span class="s2">=&quot;@layout/item_reservation_log&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s4">&lt;!-- Empty State View --&gt;</span>
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/empty_state_text&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;32dp&quot;</span>
+                    <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;No sessions found for selected status&quot;</span>
+                    <span class="s1">android:textColor</span><span class="s2">=&quot;#9CA3AF&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;14sp&quot;</span>
+                    <span class="s1">android:visibility</span><span class="s2">=&quot;gone&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;/LinearLayout&gt;</span>
+
+            <span class="s4">&lt;!-- TAB 1: TOP HOLDINGS CONTENT (Image 3: Room Management Dashboard) --&gt;</span>
+            <span class="s0">&lt;LinearLayout</span>
+                <span class="s1">android:id</span><span class="s2">=&quot;@+id/top_holdings_content&quot;</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+                <span class="s1">android:visibility</span><span class="s2">=&quot;gone&quot;</span><span class="s0">&gt;</span>
+
+                <span class="s4">&lt;!-- Title Header --&gt;</span>
+                <span class="s0">&lt;LinearLayout</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot;</span>
+                    <span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span><span class="s0">&gt;</span>
+
+                    <span class="s0">&lt;ImageView</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;32dp&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;32dp&quot;</span>
+                        <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_bar_chart_blue&quot; </span><span class="s0">/&gt;</span>
+
+                    <span class="s0">&lt;LinearLayout</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;12dp&quot;</span>
+                        <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span><span class="s0">&gt;</span>
+
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;Room Management Dashboard&quot;</span>
+                            <span class="s1">android:textColor</span><span class="s2">=&quot;#111827&quot;</span>
+                            <span class="s1">android:textSize</span><span class="s2">=&quot;20sp&quot;</span>
+                            <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;Overview of rooms, allocations, conflicts, and AI performance&quot;</span>
+                            <span class="s1">android:textColor</span><span class="s2">=&quot;#4B5563&quot;</span>
+                            <span class="s1">android:textSize</span><span class="s2">=&quot;13sp&quot; </span><span class="s0">/&gt;</span>
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/LinearLayout&gt;</span>
+
+                <span class="s4">&lt;!-- Summary Metric 1: TOTAL ROOMS --&gt;</span>
+                <span class="s0">&lt;com.google.android.material.card.MaterialCardView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardBackgroundColor</span><span class="s2">=&quot;#FFFFFF&quot;</span>
+                    <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardElevation</span><span class="s2">=&quot;1dp&quot;</span>
+                    <span class="s1">app:strokeColor</span><span class="s2">=&quot;#E5E7EB&quot;</span>
+                    <span class="s1">app:strokeWidth</span><span class="s2">=&quot;1dp&quot;</span><span class="s0">&gt;</span>
+                    <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot; </span><span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+                        <span class="s0">&lt;com.google.android.material.card.MaterialCardView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot; </span><span class="s1">app:cardBackgroundColor</span><span class="s2">=&quot;#E3F2FD&quot; </span><span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;24dp&quot; </span><span class="s1">app:cardElevation</span><span class="s2">=&quot;0dp&quot;</span><span class="s0">&gt;</span>
+                            <span class="s0">&lt;ImageView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;24dp&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;24dp&quot; </span><span class="s1">android:layout_gravity</span><span class="s2">=&quot;center&quot; </span><span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_room_door&quot; </span><span class="s1">app:tint</span><span class="s2">=&quot;#0288D1&quot; </span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;/com.google.android.material.card.MaterialCardView&gt;</span>
+                        <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_marginStart</span><span class="s2">=&quot;16dp&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span><span class="s0">&gt;</span>
+                            <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;TOTAL ROOMS&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#4B5563&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                            <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;6&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#111827&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;28sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                            <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;Registered across all buildings&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#6B7280&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot; </span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;/LinearLayout&gt;</span>
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/com.google.android.material.card.MaterialCardView&gt;</span>
+
+                <span class="s4">&lt;!-- Summary Metric 2: ALLOCATIONS --&gt;</span>
+                <span class="s0">&lt;com.google.android.material.card.MaterialCardView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;10dp&quot;</span>
+                    <span class="s1">app:cardBackgroundColor</span><span class="s2">=&quot;#FFFFFF&quot;</span>
+                    <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardElevation</span><span class="s2">=&quot;1dp&quot;</span>
+                    <span class="s1">app:strokeColor</span><span class="s2">=&quot;#E5E7EB&quot;</span>
+                    <span class="s1">app:strokeWidth</span><span class="s2">=&quot;1dp&quot;</span><span class="s0">&gt;</span>
+                    <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot; </span><span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+                        <span class="s0">&lt;com.google.android.material.card.MaterialCardView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot; </span><span class="s1">app:cardBackgroundColor</span><span class="s2">=&quot;#E8F5E9&quot; </span><span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;24dp&quot; </span><span class="s1">app:cardElevation</span><span class="s2">=&quot;0dp&quot;</span><span class="s0">&gt;</span>
+                            <span class="s0">&lt;ImageView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;24dp&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;24dp&quot; </span><span class="s1">android:layout_gravity</span><span class="s2">=&quot;center&quot; </span><span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_date_range&quot; </span><span class="s1">app:tint</span><span class="s2">=&quot;#2E7D32&quot; </span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;/com.google.android.material.card.MaterialCardView&gt;</span>
+                        <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_marginStart</span><span class="s2">=&quot;16dp&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span><span class="s0">&gt;</span>
+                            <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;ALLOCATIONS&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#4B5563&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                            <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;1&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#2E7D32&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;28sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                            <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;Active events scheduled&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#6B7280&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot; </span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;/LinearLayout&gt;</span>
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/com.google.android.material.card.MaterialCardView&gt;</span>
+
+                <span class="s4">&lt;!-- Summary Metric 3: CONFLICTS DETECTED --&gt;</span>
+                <span class="s0">&lt;com.google.android.material.card.MaterialCardView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;10dp&quot;</span>
+                    <span class="s1">app:cardBackgroundColor</span><span class="s2">=&quot;#FFFFFF&quot;</span>
+                    <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardElevation</span><span class="s2">=&quot;1dp&quot;</span>
+                    <span class="s1">app:strokeColor</span><span class="s2">=&quot;#E5E7EB&quot;</span>
+                    <span class="s1">app:strokeWidth</span><span class="s2">=&quot;1dp&quot;</span><span class="s0">&gt;</span>
+                    <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot; </span><span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+                        <span class="s0">&lt;com.google.android.material.card.MaterialCardView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot; </span><span class="s1">app:cardBackgroundColor</span><span class="s2">=&quot;#FFEBEE&quot; </span><span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;24dp&quot; </span><span class="s1">app:cardElevation</span><span class="s2">=&quot;0dp&quot;</span><span class="s0">&gt;</span>
+                            <span class="s0">&lt;ImageView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;24dp&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;24dp&quot; </span><span class="s1">android:layout_gravity</span><span class="s2">=&quot;center&quot; </span><span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_alert_triangle&quot; </span><span class="s1">app:tint</span><span class="s2">=&quot;#C62828&quot; </span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;/com.google.android.material.card.MaterialCardView&gt;</span>
+                        <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_marginStart</span><span class="s2">=&quot;16dp&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span><span class="s0">&gt;</span>
+                            <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;CONFLICTS DETECTED&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#4B5563&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                            <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;1&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#C62828&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;28sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                            <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;Requires immediate resolution&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#C62828&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;/LinearLayout&gt;</span>
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/com.google.android.material.card.MaterialCardView&gt;</span>
+
+                <span class="s4">&lt;!-- Summary Metric 4: AI SUCCESS RATE --&gt;</span>
+                <span class="s0">&lt;com.google.android.material.card.MaterialCardView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;10dp&quot;</span>
+                    <span class="s1">app:cardBackgroundColor</span><span class="s2">=&quot;#FFFFFF&quot;</span>
+                    <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardElevation</span><span class="s2">=&quot;1dp&quot;</span>
+                    <span class="s1">app:strokeColor</span><span class="s2">=&quot;#E5E7EB&quot;</span>
+                    <span class="s1">app:strokeWidth</span><span class="s2">=&quot;1dp&quot;</span><span class="s0">&gt;</span>
+                    <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot; </span><span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+                        <span class="s0">&lt;com.google.android.material.card.MaterialCardView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot; </span><span class="s1">app:cardBackgroundColor</span><span class="s2">=&quot;#E3F2FD&quot; </span><span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;24dp&quot; </span><span class="s1">app:cardElevation</span><span class="s2">=&quot;0dp&quot;</span><span class="s0">&gt;</span>
+                            <span class="s0">&lt;ImageView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;24dp&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;24dp&quot; </span><span class="s1">android:layout_gravity</span><span class="s2">=&quot;center&quot; </span><span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_robot_ai&quot; </span><span class="s1">app:tint</span><span class="s2">=&quot;#0288D1&quot; </span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;/com.google.android.material.card.MaterialCardView&gt;</span>
+                        <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_marginStart</span><span class="s2">=&quot;16dp&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span><span class="s0">&gt;</span>
+                            <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;AI SUCCESS RATE&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#4B5563&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                            <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;0.0%&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#0288D1&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;28sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                            <span class="s0">&lt;View </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;6dp&quot; </span><span class="s1">android:layout_marginTop</span><span class="s2">=&quot;8dp&quot; </span><span class="s1">android:background</span><span class="s2">=&quot;#E5E7EB&quot; </span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;/LinearLayout&gt;</span>
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/com.google.android.material.card.MaterialCardView&gt;</span>
+
+                <span class="s4">&lt;!-- Bar Chart: Allocation Load by Room Type --&gt;</span>
+                <span class="s0">&lt;com.google.android.material.card.MaterialCardView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardBackgroundColor</span><span class="s2">=&quot;#FFFFFF&quot;</span>
+                    <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardElevation</span><span class="s2">=&quot;1dp&quot;</span>
+                    <span class="s1">app:strokeColor</span><span class="s2">=&quot;#E5E7EB&quot;</span>
+                    <span class="s1">app:strokeWidth</span><span class="s2">=&quot;1dp&quot;</span><span class="s0">&gt;</span>
+                    <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot; </span><span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+                        <span class="s0">&lt;RelativeLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span><span class="s0">&gt;</span>
+                            <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;Allocation Load by Room Type&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#111827&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;17sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                            <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_alignParentEnd</span><span class="s2">=&quot;true&quot; </span><span class="s1">android:background</span><span class="s2">=&quot;#EBF3FE&quot; </span><span class="s1">android:paddingStart</span><span class="s2">=&quot;10dp&quot; </span><span class="s1">android:paddingEnd</span><span class="s2">=&quot;10dp&quot; </span><span class="s1">android:paddingTop</span><span class="s2">=&quot;4dp&quot; </span><span class="s1">android:paddingBottom</span><span class="s2">=&quot;4dp&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;This Month&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#1967D2&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;/RelativeLayout&gt;</span>
+                        <span class="s0">&lt;ImageView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;180dp&quot; </span><span class="s1">android:layout_marginTop</span><span class="s2">=&quot;16dp&quot; </span><span class="s1">android:scaleType</span><span class="s2">=&quot;fitCenter&quot; </span><span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_bar_chart_placeholder&quot; </span><span class="s0">/&gt;</span>
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/com.google.android.material.card.MaterialCardView&gt;</span>
+
+                <span class="s4">&lt;!-- Donut Chart: Room Availability --&gt;</span>
+                <span class="s0">&lt;com.google.android.material.card.MaterialCardView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">android:layout_marginBottom</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardBackgroundColor</span><span class="s2">=&quot;#FFFFFF&quot;</span>
+                    <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardElevation</span><span class="s2">=&quot;1dp&quot;</span>
+                    <span class="s1">app:strokeColor</span><span class="s2">=&quot;#E5E7EB&quot;</span>
+                    <span class="s1">app:strokeWidth</span><span class="s2">=&quot;1dp&quot;</span><span class="s0">&gt;</span>
+                    <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot; </span><span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+                        <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;Room Availability&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#111827&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;17sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;160dp&quot; </span><span class="s1">android:layout_marginTop</span><span class="s2">=&quot;16dp&quot; </span><span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span><span class="s0">&gt;</span>
+                            <span class="s0">&lt;RelativeLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;140dp&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;140dp&quot;</span><span class="s0">&gt;</span>
+                                <span class="s0">&lt;ImageView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_donut_chart_placeholder&quot; </span><span class="s0">/&gt;</span>
+                                <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_centerInParent</span><span class="s2">=&quot;true&quot; </span><span class="s1">android:gravity</span><span class="s2">=&quot;center&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span><span class="s0">&gt;</span>
+                                    <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;6&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#111827&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;24sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                                    <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;Rooms&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#6B7280&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot; </span><span class="s0">/&gt;</span>
+                                <span class="s0">&lt;/LinearLayout&gt;</span>
+                            <span class="s0">&lt;/RelativeLayout&gt;</span>
+                            <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_marginStart</span><span class="s2">=&quot;24dp&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span><span class="s0">&gt;</span>
+                                <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span><span class="s0">&gt;</span>
+                                    <span class="s0">&lt;View </span><span class="s1">android:layout_width</span><span class="s2">=&quot;12dp&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;12dp&quot; </span><span class="s1">android:background</span><span class="s2">=&quot;#2E7D32&quot; </span><span class="s0">/&gt;</span>
+                                    <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_marginStart</span><span class="s2">=&quot;8dp&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;Available (4)&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#374151&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;13sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                                <span class="s0">&lt;/LinearLayout&gt;</span>
+                                <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_marginTop</span><span class="s2">=&quot;12dp&quot; </span><span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span><span class="s0">&gt;</span>
+                                    <span class="s0">&lt;View </span><span class="s1">android:layout_width</span><span class="s2">=&quot;12dp&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;12dp&quot; </span><span class="s1">android:background</span><span class="s2">=&quot;#FFC107&quot; </span><span class="s0">/&gt;</span>
+                                    <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_marginStart</span><span class="s2">=&quot;8dp&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;Occupied (1)&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#374151&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;13sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                                <span class="s0">&lt;/LinearLayout&gt;</span>
+                                <span class="s0">&lt;LinearLayout </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_marginTop</span><span class="s2">=&quot;12dp&quot; </span><span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot; </span><span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span><span class="s0">&gt;</span>
+                                    <span class="s0">&lt;View </span><span class="s1">android:layout_width</span><span class="s2">=&quot;12dp&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;12dp&quot; </span><span class="s1">android:background</span><span class="s2">=&quot;#C62828&quot; </span><span class="s0">/&gt;</span>
+                                    <span class="s0">&lt;TextView </span><span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot; </span><span class="s1">android:layout_marginStart</span><span class="s2">=&quot;8dp&quot; </span><span class="s1">android:text</span><span class="s2">=&quot;Maintenance (1)&quot; </span><span class="s1">android:textColor</span><span class="s2">=&quot;#374151&quot; </span><span class="s1">android:textSize</span><span class="s2">=&quot;13sp&quot; </span><span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+                                <span class="s0">&lt;/LinearLayout&gt;</span>
+                            <span class="s0">&lt;/LinearLayout&gt;</span>
+                        <span class="s0">&lt;/LinearLayout&gt;</span>
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/com.google.android.material.card.MaterialCardView&gt;</span>
+
+            <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+    <span class="s0">&lt;/androidx.core.widget.NestedScrollView&gt;</span>
+
+    <span class="s4">&lt;!-- Bottom Navigation Bar --&gt;</span>
+    <span class="s0">&lt;com.google.android.material.bottomnavigation.BottomNavigationView</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/bottom_navigation&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+        <span class="s1">android:layout_alignParentBottom</span><span class="s2">=&quot;true&quot;</span>
+        <span class="s1">android:background</span><span class="s2">=&quot;#FFFFFF&quot;</span>
+        <span class="s1">app:elevation</span><span class="s2">=&quot;8dp&quot;</span>
+        <span class="s1">app:menu</span><span class="s2">=&quot;@menu/bottom_navigation_menu&quot; </span><span class="s0">/&gt;</span>
+
+<span class="s0">&lt;/RelativeLayout&gt;</span>
+</pre>
+</body>
+</html>

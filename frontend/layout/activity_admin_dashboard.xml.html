@@ -1,0 +1,376 @@
+<html>
+<head>
+<title>activity_admin_dashboard.xml</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #d5b778;}
+.s1 { color: #bcbec4;}
+.s2 { color: #6aab73;}
+.s3 { color: #bcbec4;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+activity_admin_dashboard.xml</font>
+</center></td></tr></table>
+<pre><span class="s0">&lt;?</span><span class="s1">xml version</span><span class="s2">=&quot;1.0&quot; </span><span class="s1">encoding</span><span class="s2">=&quot;utf-8&quot;</span><span class="s0">?&gt;</span>
+<span class="s0">&lt;RelativeLayout </span><span class="s1">xmlns:android</span><span class="s2">=&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="s1">xmlns:app</span><span class="s2">=&quot;http://schemas.android.com/apk/res-auto&quot;</span>
+    <span class="s1">xmlns:tools</span><span class="s2">=&quot;http://schemas.android.com/tools&quot;</span>
+    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">android:background</span><span class="s2">=&quot;#FAFAFA&quot;</span>
+    <span class="s1">tools:context</span><span class="s2">=&quot;.AdminDashboardActivity&quot;</span><span class="s0">&gt;</span>
+
+    <span class="s4">&lt;!-- Header --&gt;</span>
+    <span class="s0">&lt;RelativeLayout</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/header&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;?attr/actionBarSize&quot;</span>
+        <span class="s1">android:paddingStart</span><span class="s2">=&quot;16dp&quot;</span>
+        <span class="s1">android:paddingEnd</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;ImageView</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/back_arrow&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_centerVertical</span><span class="s2">=&quot;true&quot;</span>
+            <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_arrow_back&quot; </span><span class="s0">/&gt;</span>
+
+        <span class="s0">&lt;TextView</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_centerVertical</span><span class="s2">=&quot;true&quot;</span>
+            <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/back_arrow&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;8dp&quot;</span>
+            <span class="s1">android:text</span><span class="s2">=&quot;Admin Dashboard&quot;</span>
+            <span class="s1">android:textColor</span><span class="s2">=&quot;@android:color/black&quot;</span>
+            <span class="s1">android:textSize</span><span class="s2">=&quot;20sp&quot;</span>
+            <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+        <span class="s0">&lt;ImageView</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/notification_icon&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_alignParentEnd</span><span class="s2">=&quot;true&quot;</span>
+            <span class="s1">android:layout_centerVertical</span><span class="s2">=&quot;true&quot;</span>
+            <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_notification&quot; </span><span class="s0">/&gt;</span>
+
+    <span class="s0">&lt;/RelativeLayout&gt;</span>
+
+    <span class="s0">&lt;androidx.core.widget.NestedScrollView</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_below</span><span class="s2">=&quot;@id/header&quot;</span>
+        <span class="s1">android:layout_above</span><span class="s2">=&quot;@+id/admin_bottom_navigation&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s4">&lt;!-- Overview --&gt;</span>
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Overview&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;16sp&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Welcome back, Admin&quot;</span>
+                <span class="s1">android:textColor</span><span class="s2">=&quot;@android:color/black&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;22sp&quot;</span>
+                <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s4">&lt;!-- Stats --&gt;</span>
+            <span class="s0">&lt;GridLayout</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;16dp&quot;</span>
+                <span class="s1">android:columnCount</span><span class="s2">=&quot;2&quot;</span><span class="s0">&gt;</span>
+
+                <span class="s4">&lt;!-- Total Users --&gt;</span>
+                <span class="s0">&lt;androidx.cardview.widget.CardView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/total_users_card&quot;</span>
+                    <span class="s1">android:layout_columnWeight</span><span class="s2">=&quot;1&quot;</span>
+                    <span class="s1">android:layout_margin</span><span class="s2">=&quot;8dp&quot;</span>
+                    <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardElevation</span><span class="s2">=&quot;0dp&quot;</span><span class="s0">&gt;</span>
+                    <span class="s0">&lt;LinearLayout</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+                        <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+
+                        <span class="s0">&lt;ImageView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_user_login&quot;</span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;Total Users&quot;</span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:id</span><span class="s2">=&quot;@+id/total_users_count&quot;</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;4&quot;</span>
+                            <span class="s1">android:textColor</span><span class="s2">=&quot;@android:color/black&quot;</span>
+                            <span class="s1">android:textSize</span><span class="s2">=&quot;24sp&quot;</span>
+                            <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;+12%&quot;</span>
+                            <span class="s1">android:textColor</span><span class="s2">=&quot;#4CAF50&quot;</span><span class="s0">/&gt;</span>
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/androidx.cardview.widget.CardView&gt;</span>
+
+                <span class="s4">&lt;!-- Active Sessions --&gt;</span>
+                <span class="s0">&lt;androidx.cardview.widget.CardView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/active_sessions_card&quot;</span>
+                    <span class="s1">android:layout_columnWeight</span><span class="s2">=&quot;1&quot;</span>
+                    <span class="s1">android:layout_margin</span><span class="s2">=&quot;8dp&quot;</span>
+                    <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardElevation</span><span class="s2">=&quot;0dp&quot;</span><span class="s0">&gt;</span>
+                    <span class="s0">&lt;LinearLayout</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+                        <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+
+                        <span class="s0">&lt;ImageView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_active_sessions&quot;</span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;Active Sessions&quot;</span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;4&quot;</span>
+                            <span class="s1">android:textColor</span><span class="s2">=&quot;@android:color/black&quot;</span>
+                            <span class="s1">android:textSize</span><span class="s2">=&quot;24sp&quot;</span>
+                            <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;+5%&quot;</span>
+                            <span class="s1">android:textColor</span><span class="s2">=&quot;#4CAF50&quot;</span><span class="s0">/&gt;</span>
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/androidx.cardview.widget.CardView&gt;</span>
+
+                <span class="s4">&lt;!-- Total Images --&gt;</span>
+                <span class="s0">&lt;androidx.cardview.widget.CardView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/total_images_card&quot;</span>
+                    <span class="s1">android:layout_columnWeight</span><span class="s2">=&quot;1&quot;</span>
+                    <span class="s1">android:layout_margin</span><span class="s2">=&quot;8dp&quot;</span>
+                    <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardElevation</span><span class="s2">=&quot;0dp&quot;</span><span class="s0">&gt;</span>
+                    <span class="s0">&lt;LinearLayout</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+                        <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+
+                        <span class="s0">&lt;ImageView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_camera_info&quot;</span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;Total Images&quot;</span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;50&quot;</span>
+                            <span class="s1">android:textColor</span><span class="s2">=&quot;@android:color/black&quot;</span>
+                            <span class="s1">android:textSize</span><span class="s2">=&quot;24sp&quot;</span>
+                            <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;+156 today&quot;</span>
+                            <span class="s1">android:textColor</span><span class="s2">=&quot;#4CAF50&quot;</span><span class="s0">/&gt;</span>
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/androidx.cardview.widget.CardView&gt;</span>
+
+            <span class="s0">&lt;/GridLayout&gt;</span>
+
+            <span class="s4">&lt;!-- Quick Actions --&gt;</span>
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;24dp&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Quick Actions&quot;</span>
+                <span class="s1">android:textColor</span><span class="s2">=&quot;@android:color/black&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;18sp&quot;</span>
+                <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;LinearLayout</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;8dp&quot;</span>
+                <span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span><span class="s0">&gt;</span>
+
+                <span class="s0">&lt;androidx.cardview.widget.CardView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/add_user_card&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_weight</span><span class="s2">=&quot;1&quot;</span>
+                    <span class="s1">android:layout_margin</span><span class="s2">=&quot;8dp&quot;</span>
+                    <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardElevation</span><span class="s2">=&quot;0dp&quot;</span><span class="s0">&gt;</span>
+                    <span class="s0">&lt;LinearLayout</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+                        <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+                        <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+                        <span class="s0">&lt;ImageView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_add_user&quot;</span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;8dp&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;Add User&quot;</span><span class="s0">/&gt;</span>
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/androidx.cardview.widget.CardView&gt;</span>
+
+                <span class="s0">&lt;androidx.cardview.widget.CardView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/reports_card&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_weight</span><span class="s2">=&quot;1&quot;</span>
+                    <span class="s1">android:layout_margin</span><span class="s2">=&quot;8dp&quot;</span>
+                    <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardElevation</span><span class="s2">=&quot;0dp&quot;</span><span class="s0">&gt;</span>
+                    <span class="s0">&lt;LinearLayout</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+                        <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+                        <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+                        <span class="s0">&lt;ImageView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_reports&quot;</span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;8dp&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;Reports&quot;</span><span class="s0">/&gt;</span>
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/androidx.cardview.widget.CardView&gt;</span>
+
+                <span class="s0">&lt;androidx.cardview.widget.CardView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/settings_card&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_weight</span><span class="s2">=&quot;1&quot;</span>
+                    <span class="s1">android:layout_margin</span><span class="s2">=&quot;8dp&quot;</span>
+                    <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                    <span class="s1">app:cardElevation</span><span class="s2">=&quot;0dp&quot;</span><span class="s0">&gt;</span>
+                    <span class="s0">&lt;LinearLayout</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+                        <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+                        <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+                        <span class="s0">&lt;ImageView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_more&quot;</span><span class="s0">/&gt;</span>
+                        <span class="s0">&lt;TextView</span>
+                            <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;8dp&quot;</span>
+                            <span class="s1">android:text</span><span class="s2">=&quot;Settings&quot;</span><span class="s0">/&gt;</span>
+                    <span class="s0">&lt;/LinearLayout&gt;</span>
+                <span class="s0">&lt;/androidx.cardview.widget.CardView&gt;</span>
+            <span class="s0">&lt;/LinearLayout&gt;</span>
+
+            <span class="s4">&lt;!-- Recent Activity --&gt;</span>
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;24dp&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Recent Activity&quot;</span>
+                <span class="s1">android:textColor</span><span class="s2">=&quot;@android:color/black&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;18sp&quot;</span>
+                <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;androidx.cardview.widget.CardView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;8dp&quot;</span>
+                <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+                <span class="s1">app:cardElevation</span><span class="s2">=&quot;0dp&quot;</span><span class="s0">&gt;</span>
+                <span class="s0">&lt;LinearLayout</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+                    <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:drawableStart</span><span class="s2">=&quot;@drawable/ic_bullet_point&quot;</span>
+                        <span class="s1">android:drawablePadding</span><span class="s2">=&quot;8dp&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;New user registration\nSarah Smith • 2 mins ago&quot; </span><span class="s0">/&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;16dp&quot;</span>
+                        <span class="s1">android:drawableStart</span><span class="s2">=&quot;@drawable/ic_bullet_point&quot;</span>
+                        <span class="s1">android:drawablePadding</span><span class="s2">=&quot;8dp&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;System backup completed\nSystem • 1 hour ago&quot; </span><span class="s0">/&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;16dp&quot;</span>
+                        <span class="s1">android:drawableStart</span><span class="s2">=&quot;@drawable/ic_bullet_point&quot;</span>
+                        <span class="s1">android:drawablePadding</span><span class="s2">=&quot;8dp&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;Role updated\nMike Johnson • 3 hours ago&quot; </span><span class="s0">/&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;16dp&quot;</span>
+                        <span class="s1">android:drawableStart</span><span class="s2">=&quot;@drawable/ic_bullet_point&quot;</span>
+                        <span class="s1">android:drawablePadding</span><span class="s2">=&quot;8dp&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;Failed login attempt\nUnknown IP • 5 hours ago&quot; </span><span class="s0">/&gt;</span>
+                <span class="s0">&lt;/LinearLayout&gt;</span>
+            <span class="s0">&lt;/androidx.cardview.widget.CardView&gt;</span>
+
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+    <span class="s0">&lt;/androidx.core.widget.NestedScrollView&gt;</span>
+
+    <span class="s0">&lt;com.google.android.material.bottomnavigation.BottomNavigationView</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/admin_bottom_navigation&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+        <span class="s1">android:layout_alignParentBottom</span><span class="s2">=&quot;true&quot;</span>
+        <span class="s1">android:background</span><span class="s2">=&quot;@drawable/admin_bottom_nav_background&quot;</span>
+        <span class="s1">app:itemIconTint</span><span class="s2">=&quot;@color/bottom_nav_item_color_selector&quot;</span>
+        <span class="s1">app:itemTextColor</span><span class="s2">=&quot;@color/bottom_nav_item_color_selector&quot;</span>
+        <span class="s1">app:labelVisibilityMode</span><span class="s2">=&quot;labeled&quot;</span>
+        <span class="s1">app:menu</span><span class="s2">=&quot;@menu/admin_bottom_navigation_menu&quot; </span><span class="s0">/&gt;</span>
+
+<span class="s0">&lt;/RelativeLayout&gt;</span>
+</pre>
+</body>
+</html>

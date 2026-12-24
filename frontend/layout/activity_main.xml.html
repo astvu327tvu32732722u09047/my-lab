@@ -1,0 +1,184 @@
+<html>
+<head>
+<title>activity_main.xml</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #d5b778;}
+.s1 { color: #bcbec4;}
+.s2 { color: #6aab73;}
+.s3 { color: #bcbec4;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+activity_main.xml</font>
+</center></td></tr></table>
+<pre><span class="s0">&lt;?</span><span class="s1">xml version</span><span class="s2">=&quot;1.0&quot; </span><span class="s1">encoding</span><span class="s2">=&quot;utf-8&quot;</span><span class="s0">?&gt;</span>
+<span class="s0">&lt;LinearLayout </span><span class="s1">xmlns:android</span><span class="s2">=&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="s1">xmlns:app</span><span class="s2">=&quot;http://schemas.android.com/apk/res-auto&quot;</span>
+    <span class="s1">xmlns:tools</span><span class="s2">=&quot;http://schemas.android.com/tools&quot;</span>
+    <span class="s1">android:id</span><span class="s2">=&quot;@+id/main&quot;</span>
+    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+    <span class="s1">android:gravity</span><span class="s2">=&quot;center_horizontal&quot;</span>
+    <span class="s1">android:background</span><span class="s2">=&quot;#FAFAFA&quot;</span>
+    <span class="s1">tools:context</span><span class="s2">=&quot;.MainActivity&quot;</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;TextView</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/welcome_title&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+        <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;100dp&quot;</span>
+        <span class="s1">android:layout_marginBottom</span><span class="s2">=&quot;8dp&quot;</span>
+        <span class="s1">android:text</span><span class="s2">=&quot;Welcome to AssetLab AI&quot;</span>
+        <span class="s1">android:textColor</span><span class="s2">=&quot;@android:color/black&quot;</span>
+        <span class="s1">android:textSize</span><span class="s2">=&quot;24sp&quot;</span>
+        <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+    <span class="s0">&lt;TextView</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/login_type_subtitle&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+        <span class="s1">android:text</span><span class="s2">=&quot;Select your login type&quot;</span>
+        <span class="s1">android:textSize</span><span class="s2">=&quot;16sp&quot; </span><span class="s0">/&gt;</span>
+
+    <span class="s0">&lt;androidx.cardview.widget.CardView</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/user_login_card&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+        <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;32dp&quot;</span>
+        <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;32dp&quot;</span>
+        <span class="s1">android:layout_marginEnd</span><span class="s2">=&quot;32dp&quot;</span>
+        <span class="s1">app:cardBackgroundColor</span><span class="s2">=&quot;@android:color/white&quot;</span>
+        <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+        <span class="s1">app:cardElevation</span><span class="s2">=&quot;0dp&quot;</span>
+        <span class="s1">app:cardUseCompatPadding</span><span class="s2">=&quot;true&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;RelativeLayout</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:id</span><span class="s2">=&quot;@+id/user_icon&quot;</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:layout_centerVertical</span><span class="s2">=&quot;true&quot;</span>
+                <span class="s1">android:background</span><span class="s2">=&quot;@drawable/circle_background_blue&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_user_login&quot;</span>
+                <span class="s1">android:scaleType</span><span class="s2">=&quot;centerInside&quot;</span>
+                <span class="s1">android:padding</span><span class="s2">=&quot;8dp&quot;</span>
+                <span class="s1">android:contentDescription</span><span class="s2">=&quot;User icon&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;LinearLayout</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/user_icon&quot;</span>
+                <span class="s1">android:layout_toStartOf</span><span class="s2">=&quot;@+id/user_arrow&quot;</span>
+                <span class="s1">android:layout_centerVertical</span><span class="s2">=&quot;true&quot;</span>
+                <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;16dp&quot;</span>
+                <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span><span class="s0">&gt;</span>
+
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/user_login_title&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;User Login&quot;</span>
+                    <span class="s1">android:textColor</span><span class="s2">=&quot;@android:color/black&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;16sp&quot;</span>
+                    <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/user_login_subtitle&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;Access your portfolio and assets&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;14sp&quot; </span><span class="s0">/&gt;</span>
+            <span class="s0">&lt;/LinearLayout&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:id</span><span class="s2">=&quot;@+id/user_arrow&quot;</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_alignParentEnd</span><span class="s2">=&quot;true&quot;</span>
+                <span class="s1">android:layout_centerVertical</span><span class="s2">=&quot;true&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_arrow_forward_grey&quot;</span>
+                <span class="s1">android:contentDescription</span><span class="s2">=&quot;Go to user login&quot; </span><span class="s0">/&gt;</span>
+
+        <span class="s0">&lt;/RelativeLayout&gt;</span>
+
+    <span class="s0">&lt;/androidx.cardview.widget.CardView&gt;</span>
+
+    <span class="s0">&lt;androidx.cardview.widget.CardView</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/admin_login_card&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+        <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;32dp&quot;</span>
+        <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;8dp&quot;</span>
+        <span class="s1">android:layout_marginEnd</span><span class="s2">=&quot;32dp&quot;</span>
+        <span class="s1">app:cardBackgroundColor</span><span class="s2">=&quot;@android:color/white&quot;</span>
+        <span class="s1">app:cardCornerRadius</span><span class="s2">=&quot;16dp&quot;</span>
+        <span class="s1">app:cardElevation</span><span class="s2">=&quot;0dp&quot;</span>
+        <span class="s1">app:cardUseCompatPadding</span><span class="s2">=&quot;true&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;RelativeLayout</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:id</span><span class="s2">=&quot;@+id/admin_icon&quot;</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;48dp&quot;</span>
+                <span class="s1">android:layout_centerVertical</span><span class="s2">=&quot;true&quot;</span>
+                <span class="s1">android:background</span><span class="s2">=&quot;@drawable/circle_background_purple&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_admin_login&quot;</span>
+                <span class="s1">android:scaleType</span><span class="s2">=&quot;centerInside&quot;</span>
+                <span class="s1">android:padding</span><span class="s2">=&quot;8dp&quot;</span>
+                <span class="s1">android:contentDescription</span><span class="s2">=&quot;Admin icon&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;LinearLayout</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_toEndOf</span><span class="s2">=&quot;@id/admin_icon&quot;</span>
+                <span class="s1">android:layout_toStartOf</span><span class="s2">=&quot;@+id/admin_arrow&quot;</span>
+                <span class="s1">android:layout_centerVertical</span><span class="s2">=&quot;true&quot;</span>
+                <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;16dp&quot;</span>
+                <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span><span class="s0">&gt;</span>
+
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/admin_login_title&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;Admin Login&quot;</span>
+                    <span class="s1">android:textColor</span><span class="s2">=&quot;@android:color/black&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;16sp&quot;</span>
+                    <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/admin_login_subtitle&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;Manage users and system settings&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;14sp&quot; </span><span class="s0">/&gt;</span>
+            <span class="s0">&lt;/LinearLayout&gt;</span>
+
+            <span class="s0">&lt;ImageView</span>
+                <span class="s1">android:id</span><span class="s2">=&quot;@+id/admin_arrow&quot;</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_alignParentEnd</span><span class="s2">=&quot;true&quot;</span>
+                <span class="s1">android:layout_centerVertical</span><span class="s2">=&quot;true&quot;</span>
+                <span class="s1">android:src</span><span class="s2">=&quot;@drawable/ic_arrow_forward_grey&quot;</span>
+                <span class="s1">android:contentDescription</span><span class="s2">=&quot;Go to admin login&quot; </span><span class="s0">/&gt;</span>
+
+        <span class="s0">&lt;/RelativeLayout&gt;</span>
+
+    <span class="s0">&lt;/androidx.cardview.widget.CardView&gt;</span>
+
+<span class="s0">&lt;/LinearLayout&gt;</span></pre>
+</body>
+</html>
