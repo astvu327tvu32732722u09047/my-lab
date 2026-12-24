@@ -22,7 +22,7 @@ export const AdminLoginPage: React.FC = () => {
 
   const validate = () => {
     const next: { email?: string; password?: string } = {};
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!email.trim() || /\.\./.test(email.trim()) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       next.email = 'Please enter a valid email address';
     }
     if (!password.trim()) {

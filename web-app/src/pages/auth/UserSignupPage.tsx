@@ -23,7 +23,7 @@ export const UserSignupPage: React.FC = () => {
   const validate = () => {
     const next: Record<string, string> = {};
     if (!fullName.trim()) next.fullName = 'Full name is required';
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!email.trim() || /\.\./.test(email.trim()) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       next.email = 'Please enter a valid email address';
     }
     const parsedAge = Number(age);
