@@ -173,6 +173,7 @@ jobs:
 
       - name: Run 400 Security & Vulnerability Tests (Live Web + Django API)
         env:
+          DJANGO_SETTINGS_MODULE: backend.assetlab.settings
           WEB_URL: http://127.0.0.1:5173
           API_URL: http://127.0.0.1:8000
         run: |
@@ -237,6 +238,7 @@ jobs:
 
       - name: Run 400 Load & Concurrency Tests (Live Web + Django API)
         env:
+          DJANGO_SETTINGS_MODULE: backend.assetlab.settings
           WEB_URL: http://127.0.0.1:5173
           API_URL: http://127.0.0.1:8000
           LOAD_CONCURRENCY: '10'
