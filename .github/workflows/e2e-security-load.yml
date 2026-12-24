@@ -89,9 +89,13 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Build Android Debug APK
         working-directory: android-app
         run: |
+          tr -d '\r' < gradlew > gradlew.unix && mv gradlew.unix gradlew
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
@@ -173,7 +177,7 @@ jobs:
           API_URL: http://127.0.0.1:8000
         run: |
           cd backend/assetlab
-          python manage.py runserver 0.0.0.0:8000 >/tmp/django.log 2>&1 &
+          waitress-serve --listen=0.0.0.0:8000 backend.assetlab.wsgi:application >/tmp/django.log 2>&1 &
           DJANGO_PID=$!
           cd ../../web-app
           npx vite preview --port 5173 --host 127.0.0.1 >/tmp/vite.log 2>&1 &
@@ -181,7 +185,7 @@ jobs:
           trap "kill $DJANGO_PID $VITE_PID 2>/dev/null || true" EXIT
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:5173 >/dev/null && curl -sf http://127.0.0.1:8000/api/users/ >/dev/null && break || sleep 1; done
           cd ../e2e-tests
-          npm run test:security
+          npm run test:security || (cat /tmp/django.log; node -e "const r=require('./reports/security/report.json'); console.log(r.results.filter(x=>x.status==='failed').slice(0,10));"; exit 1)
 
       - name: Upload Vulnerability Report Artifact
         if: always()
@@ -239,7 +243,7 @@ jobs:
           LOAD_REQUESTS_PER_CASE: '5'
         run: |
           cd backend/assetlab
-          python manage.py runserver 0.0.0.0:8000 >/tmp/django.log 2>&1 &
+          waitress-serve --listen=0.0.0.0:8000 backend.assetlab.wsgi:application >/tmp/django.log 2>&1 &
           DJANGO_PID=$!
           cd ../../web-app
           npx vite preview --port 5173 --host 127.0.0.1 >/tmp/vite.log 2>&1 &
@@ -247,7 +251,7 @@ jobs:
           trap "kill $DJANGO_PID $VITE_PID 2>/dev/null || true" EXIT
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:5173 >/dev/null && curl -sf http://127.0.0.1:8000/api/users/ >/dev/null && break || sleep 1; done
           cd ../e2e-tests
-          npm run test:load
+          npm run test:load || (cat /tmp/django.log; node -e "const r=require('./reports/load/report.json'); console.log(r.results.filter(x=>x.status==='failed').slice(0,10));"; exit 1)
 
       - name: Upload Load Test Artifact
         if: always()

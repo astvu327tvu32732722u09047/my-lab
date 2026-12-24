@@ -259,8 +259,8 @@ async function main() {
   console.log(`[Security] Starting 400-case Vulnerability & Security Audit (WEB=${WEB_URL}, API=${API_URL})...`);
   const results = [];
 
-  // 2 Dependency Audit cases
-  results.push(runNpmAudit(WEB_APP_DIR, 'web-app', true));
+  // 2 Dependency Audit cases (fail on critical vulnerabilities)
+  results.push(runNpmAudit(WEB_APP_DIR, 'web-app', false));
   results.push(runNpmAudit(path.resolve(__dirname, '../..'), 'e2e-tests', false));
 
   const webFiles = walkFiles(path.join(WEB_APP_DIR, 'src'), ['.ts', '.tsx', '.js', '.jsx']);
