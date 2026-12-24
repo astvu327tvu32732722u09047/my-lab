@@ -1,0 +1,19 @@
+{
+  "name": "assetlab-e2e-suite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Node.js E2E (Selenium 400 cases + Appium 400 cases), Vulnerability, and Load Testing Suite for AssetLab AI",
+  "scripts": {
+    "test:selenium": "node src/selenium/run-selenium.mjs",
+    "test:appium": "node src/appium/run-appium.mjs",
+    "test:security": "node src/security/run-security.mjs",
+    "test:load": "node src/load/run-load.mjs",
+    "test:all": "node src/run-all.mjs"
+  },
+  "dependencies": {
+    "chromedriver": "^131.0.0",
+    "selenium-webdriver": "^4.27.0",
+    "webdriverio": "^9.4.0"
+  }
+}
