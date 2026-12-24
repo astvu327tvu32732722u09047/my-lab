@@ -93,6 +93,7 @@ jobs:
         working-directory: android-app
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          sed -i '' '/itemActiveIndicatorEnabled/d' app/src/main/res/layout/activity_system_reports.xml
           tr -d '\r' < gradlew > gradlew.unix && mv gradlew.unix gradlew
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
