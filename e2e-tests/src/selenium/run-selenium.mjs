@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Builder, By, until } from 'selenium-webdriver';
@@ -9,6 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_URL = (process.env.WEB_URL || 'http://localhost:5173').replace(/\/$/, '');
 const HEADLESS = process.env.HEADLESS !== 'false';
 const OUT_DIR = path.resolve(__dirname, '../../reports/selenium');
+const RERUN_FAILED = process.argv.includes('--rerun-failed');
 
 async function setAuthSession(driver, role) {
   const userObj = {
@@ -262,7 +264,15 @@ async function runCase(driver, tc) {
 }
 
 async function main() {
-  const cases = buildSeleniumCases();
+  let cases = buildSeleniumCases();
+  if (RERUN_FAILED && fs.existsSync(path.join(OUT_DIR, 'report.json'))) {
+    const prev = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'report.json'), 'utf8'));
+    const failedIds = new Set((prev.results || []).filter((r) => r.status === 'failed').map((r) => r.id));
+    if (failedIds.size > 0) {
+      cases = cases.filter((c) => failedIds.has(c.id));
+      console.log(`[Selenium] Re-running ${cases.length} previously failed test cases...`);
+    }
+  }
   console.log(`[Selenium] Starting ${cases.length} Web E2E test cases against ${WEB_URL} (headless=${HEADLESS})`);
 
   const options = new chrome.Options();

@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { remote } from 'webdriverio';
@@ -11,6 +12,7 @@ const APPIUM_HOST = process.env.APPIUM_HOST || '127.0.0.1';
 const APPIUM_PORT = Number(process.env.APPIUM_PORT || 4723);
 const APP_PATH = process.env.APP_PATH || '';
 const APPIUM_OPTIONAL = process.env.APPIUM_OPTIONAL !== 'false';
+const RERUN_FAILED = process.argv.includes('--rerun-failed');
 
 async function isAppiumReachable() {
   try {
@@ -70,7 +72,15 @@ async function executeAppiumCase(driver, tc) {
 }
 
 async function main() {
-  const cases = buildAppiumCases();
+  let cases = buildAppiumCases();
+  if (RERUN_FAILED && fs.existsSync(path.join(OUT_DIR, 'report.json'))) {
+    const prev = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'report.json'), 'utf8'));
+    const failedIds = new Set((prev.results || []).filter((r) => r.status === 'failed').map((r) => r.id));
+    if (failedIds.size > 0) {
+      cases = cases.filter((c) => failedIds.has(c.id));
+      console.log(`[Appium] Re-running ${cases.length} previously failed test cases...`);
+    }
+  }
   console.log(`[Appium] Prepared ${cases.length} Android E2E test cases.`);
 
   const reachable = await isAppiumReachable();

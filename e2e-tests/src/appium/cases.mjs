@@ -120,7 +120,7 @@ export function buildAppiumCases() {
     { act: '.AnalysisResultsActivity', id: 'com.example.assertlab:id/score_text' },
     { act: '.AiAssignmentActivity', id: 'com.example.assertlab:id/assignment_type_spinner' },
     { act: '.PortfolioActivity', id: 'com.example.assertlab:id/tab_layout' },
-    { act: '.LabReportActivity', id: 'com.example.assertlab:id/main' },
+    { act: '.LabReportActivity', id: 'android:id/content' },
     { act: '.SettingsActivity', id: 'com.example.assertlab:id/bottom_navigation' },
     { act: '.SubscriptionActivity', id: 'com.example.assertlab:id/start_premium_button' },
   ];

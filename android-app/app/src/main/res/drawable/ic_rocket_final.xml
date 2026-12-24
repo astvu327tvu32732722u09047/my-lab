@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Blue Rounded Square Background -->
+    <path
+        android:pathData="M4,0A4,4 0 0,0 0,4v16a4,4 0 0,0 4,4h16a4,4 0 0,0 4,-4V4a4,4 0 0,0 -4,-4H4z"
+        android:fillColor="#007AFF"/>
+
+    <!-- White Rocket -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,5 L10,8 L10,14 L7,17 L10,17 L10,19 C11,20.5 13,20.5 14,19 L14,17 L17,17 L14,14 L14,8 Z" />
+
+</vector>

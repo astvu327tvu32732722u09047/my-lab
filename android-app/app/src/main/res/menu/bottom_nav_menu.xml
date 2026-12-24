@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/navigation_home"
+        android:icon="@drawable/ic_home_black"
+        android:title="Home" />
+
+    <item
+        android:id="@+id/navigation_assets"
+        android:icon="@drawable/ic_assets_selected"
+        android:title="Assets" />
+
+    <item
+        android:id="@+id/navigation_ai"
+        android:icon="@drawable/ic_ai"
+        android:title="AI" />
+
+    <item
+        android:id="@+id/navigation_portfolio"
+        android:icon="@drawable/ic_portfolio"
+        android:title="Portfolio" />
+
+    <item
+        android:id="@+id/navigation_more"
+        android:icon="@drawable/ic_more"
+        android:title="More" />
+
+</menu>
