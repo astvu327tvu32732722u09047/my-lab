@@ -12,7 +12,6 @@
     "test:all": "node src/run-all.mjs"
   },
   "dependencies": {
-    "chromedriver": "^131.0.0",
     "selenium-webdriver": "^4.27.0",
     "webdriverio": "^9.4.0"
   }

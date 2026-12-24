@@ -43,22 +43,26 @@ jobs:
       - name: Setup Chrome for Selenium
         uses: browser-actions/setup-chrome@v1
 
-      - name: Build & Serve React + Vite Web App
+      - name: Build React + Vite Web App
         working-directory: web-app
         run: |
           npm ci
           npm run build
-          npx vite preview --port 5173 --host 127.0.0.1 &
-          for i in $(seq 1 20); do curl -sf http://127.0.0.1:5173 >/dev/null && break || sleep 1; done
 
       - name: Install & Run 400 Selenium E2E Tests
-        working-directory: e2e-tests
         env:
           WEB_URL: http://127.0.0.1:5173
           HEADLESS: 'true'
           CI: 'true'
         run: |
+          cd e2e-tests
           npm install
+          cd ../web-app
+          npx vite preview --port 5173 --host 127.0.0.1 >/tmp/vite.log 2>&1 &
+          VITE_PID=$!
+          trap "kill $VITE_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:5173 >/dev/null && break || sleep 1; done
+          cd ../e2e-tests
           npm run test:selenium
 
       - name: Upload Selenium E2E Artifact
