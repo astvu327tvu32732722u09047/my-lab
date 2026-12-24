@@ -158,6 +158,7 @@ jobs:
       - name: Install Python Backend Dependencies & Migrate MySQL
         run: |
           pip install -r backend/requirements.txt
+          sed -i "s/'HOST': 'localhost'/'HOST': '127.0.0.1'/" backend/assetlab/backend/assetlab/settings.py
           cd backend/assetlab
           python manage.py migrate --noinput
 
@@ -221,6 +222,7 @@ jobs:
       - name: Install Python Backend Dependencies & Migrate MySQL
         run: |
           pip install -r backend/requirements.txt
+          sed -i "s/'HOST': 'localhost'/'HOST': '127.0.0.1'/" backend/assetlab/backend/assetlab/settings.py
           cd backend/assetlab
           python manage.py migrate --noinput
 
