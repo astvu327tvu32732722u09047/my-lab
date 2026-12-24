@@ -164,6 +164,7 @@ jobs:
           pip install -r backend/requirements.txt
           sed -i "s/'HOST': 'localhost'/'HOST': '127.0.0.1'/" backend/assetlab/backend/assetlab/settings.py
           cd backend/assetlab
+          python manage.py migrate api --noinput
           python manage.py migrate --noinput
 
       - name: Install & Build Web App + e2e-tests
@@ -229,6 +230,7 @@ jobs:
           pip install -r backend/requirements.txt
           sed -i "s/'HOST': 'localhost'/'HOST': '127.0.0.1'/" backend/assetlab/backend/assetlab/settings.py
           cd backend/assetlab
+          python manage.py migrate api --noinput
           python manage.py migrate --noinput
 
       - name: Install & Build Web App + e2e-tests
