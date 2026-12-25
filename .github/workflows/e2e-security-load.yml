@@ -76,7 +76,7 @@ jobs:
   appium-android-e2e:
     name: Appium Android E2E (400 Cases)
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_appium }}
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -93,7 +93,7 @@ jobs:
         working-directory: android-app
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
-          sed -i '' '/itemActiveIndicatorEnabled/d' app/src/main/res/layout/activity_system_reports.xml
+          sed -i '/itemActiveIndicatorEnabled/d' app/src/main/res/layout/activity_system_reports.xml
           tr -d '\r' < gradlew > gradlew.unix && mv gradlew.unix gradlew
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
@@ -107,13 +107,19 @@ jobs:
         working-directory: e2e-tests
         run: npm install
 
+      - name: Enable KVM for Fast Android Emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
       - name: Run 400 Appium Tests on Virtual Android Emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
+          api-level: 30
           target: google_apis
-          arch: arm64-v8a
-          emulator-options: -no-window -noaudio -no-boot-anim
+          arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
             APK_PATH="$GITHUB_WORKSPACE/android-app/app/build/outputs/apk/debug/app-debug.apk"
             adb install -r "$APK_PATH"
