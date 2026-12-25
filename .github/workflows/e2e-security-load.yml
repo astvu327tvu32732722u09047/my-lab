@@ -123,16 +123,7 @@ jobs:
           target: google_apis
           arch: x86_64
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: |
-            bash -c '
-              set -e
-              APK_PATH="$GITHUB_WORKSPACE/android-app/app/build/outputs/apk/debug/app-debug.apk"
-              adb install -r "$APK_PATH"
-              appium --port 4723 >/tmp/appium.log 2>&1 &
-              for i in $(seq 1 20); do curl -sf http://127.0.0.1:4723/status >/dev/null && break || sleep 1; done
-              cd e2e-tests
-              APP_PATH="$APK_PATH" APPIUM_HOST=127.0.0.1 APPIUM_PORT=4723 APPIUM_OPTIONAL=false npm run test:appium || (tail -n 60 /tmp/appium.log; node -e "const fs=require(\"fs\"); if(fs.existsSync(\"reports/appium/report.json\")){const r=JSON.parse(fs.readFileSync(\"reports/appium/report.json\",\"utf8\")); console.log(r.results.filter(x=>x.status===\"failed\").slice(0,5));}"; exit 1)
-            '
+          script: tr -d '\r' < e2e-tests/ci-appium.sh | bash
 
       - name: Upload Appium E2E Artifact
         if: always()
