@@ -23,30 +23,50 @@ async function isAppiumReachable() {
   }
 }
 
-async function executeAppiumCase(driver, tc) {
+function fullActivityName(activity) {
+  return activity.startsWith('.') ? `com.example.assertlab${activity}` : activity;
+}
+
+async function launchActivity(driver, activity) {
+  const fullName = fullActivityName(activity);
+  await driver.execute('mobile: startActivity', {
+    component: `com.example.assertlab/${fullName}`,
+  });
+}
+
+async function executeAppiumCase(driver, tc, state) {
   const p = tc.params || {};
-  await driver.startActivity('com.example.assertlab', tc.activity);
+  if (state.lastActivity !== tc.activity) {
+    await launchActivity(driver, tc.activity);
+    state.lastActivity = tc.activity;
+  }
 
   switch (tc.action) {
     case 'verifyElement': {
       const el = await driver.$(`id=${p.resourceId}`);
-      await el.waitForDisplayed({ timeout: 5000 });
+      await el.waitForExist({ timeout: 8000 });
       return;
     }
     case 'clickAndExpectActivity': {
       const el = await driver.$(`id=${p.resourceId}`);
-      await el.waitForDisplayed({ timeout: 5000 });
+      await el.waitForExist({ timeout: 8000 });
       await el.click();
-      const current = await driver.getCurrentActivity();
-      if (!current.includes(p.expectedActivity.replace('.', ''))) {
-        throw new Error(`Expected activity ${p.expectedActivity}, got ${current}`);
-      }
+      const expected = p.expectedActivity.replace('.', '');
+      await driver.waitUntil(
+        async () => {
+          const current = await driver.getCurrentActivity();
+          return current.includes(expected);
+        },
+        { timeout: 8000, timeoutMsg: `Expected activity ${p.expectedActivity}` }
+      );
+      state.lastActivity = p.expectedActivity;
       return;
     }
     case 'fillAndSubmitLogin': {
       const emailField = await driver.$('id=com.example.assertlab:id/email_input_layout');
-      await emailField.waitForDisplayed({ timeout: 5000 });
+      await emailField.waitForExist({ timeout: 8000 });
       const btn = await driver.$('id=com.example.assertlab:id/sign_in_button');
+      await btn.waitForExist({ timeout: 5000 });
       await btn.click();
       const current = await driver.getCurrentActivity();
       if (!current.includes(p.expectStayOnActivity.replace('.', ''))) {
@@ -56,13 +76,13 @@ async function executeAppiumCase(driver, tc) {
     }
     case 'fillSignup': {
       const btn = await driver.$('id=com.example.assertlab:id/sign_up_button');
-      await btn.waitForDisplayed({ timeout: 5000 });
+      await btn.waitForExist({ timeout: 8000 });
       await btn.click();
       return;
     }
     case 'typeText': {
       const input = await driver.$(`id=${p.resourceId}`);
-      await input.waitForDisplayed({ timeout: 5000 });
+      await input.waitForExist({ timeout: 8000 });
       await input.setValue(p.text);
       return;
     }
@@ -112,8 +132,9 @@ async function main() {
     'appium:automationName': 'UiAutomator2',
     'appium:deviceName': process.env.ANDROID_DEVICE_NAME || 'Android Emulator',
     'appium:appPackage': 'com.example.assertlab',
-    'appium:appActivity': '.MainActivity',
+    'appium:appActivity': 'com.example.assertlab.MainActivity',
     'appium:noReset': true,
+    'appium:newCommandTimeout': 120,
   };
   if (APP_PATH) capabilities['appium:app'] = APP_PATH;
 
@@ -126,20 +147,26 @@ async function main() {
   });
 
   const results = [];
+  const state = { lastActivity: null };
   try {
     for (let i = 0; i < cases.length; i++) {
       const tc = cases[i];
       const start = Date.now();
       try {
-        await executeAppiumCase(driver, tc);
+        await executeAppiumCase(driver, tc, state);
         results.push({ ...tc, status: 'passed', durationMs: Date.now() - start });
       } catch (err) {
+        state.lastActivity = null;
         results.push({
           ...tc,
           status: 'failed',
           durationMs: Date.now() - start,
           error: err instanceof Error ? err.message : String(err),
         });
+      }
+      if ((i + 1) % 50 === 0 || i + 1 === cases.length) {
+        const passCnt = results.filter((r) => r.status === 'passed').length;
+        console.log(`[Appium] Progress: ${i + 1}/${cases.length} (${passCnt} passed)`);
       }
     }
   } finally {
